@@ -1,0 +1,355 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #13121c;
+  --color-surface-dim: #13121c;
+  --color-surface-bright: #393843;
+  --color-surface-container-lowest: #0d0d16;
+  --color-surface-container-low: #1b1b24;
+  --color-surface-container: #1f1f28;
+  --color-surface-container-high: #292933;
+  --color-surface-container-highest: #34343e;
+  --color-on-surface: #e4e1ee;
+  --color-on-surface-variant: #c7c4d7;
+  --color-inverse-surface: #e4e1ee;
+  --color-inverse-on-surface: #302f3a;
+  --color-outline: #908fa0;
+  --color-outline-variant: #464554;
+  --color-primary: #9ad911;
+  --color-on-primary: #233600;
+  --color-secondary: #ffb3ad;
+  --color-on-secondary: #68000a;
+  --color-secondary-container: #a40217;
+  --color-on-secondary-container: #ffaea8;
+  --color-tertiary: #45d9e9;
+  --color-on-tertiary: #00363c;
+  --color-error: #ffb4ab;
+  --color-background: #13121c;
+  --color-on-background: #e4e1ee;
+  
+  --font-geist: var(--font-geist);
+  --font-inter: var(--font-inter);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+/* ── Design Tokens ───────────────────────────────────────────────────────── */
+:root {
+  /* Paleta oficial Copa 26 */
+  --copa-bg:       var(--color-background);
+  --copa-surface:  var(--color-surface-container);
+  --copa-surface2: var(--color-surface-container-high);
+  --copa-border:   var(--color-outline-variant);
+  --copa-orange:   var(--color-primary); /* Mapping old orange to new primary lime */
+  --copa-orange2:  var(--color-primary-container);
+  --copa-text:     var(--color-on-background);
+  --copa-muted:    var(--color-on-surface-variant);
+  --copa-error:    var(--color-error);
+  --copa-win:      var(--color-primary);
+
+  /* Host city colors — uma por grupo A–L */
+  --group-A: #00E5C0;
+  --group-B: #FF3366;
+  --group-C: #4655F5;
+  --group-D: #FFE600;
+  --group-E: #7B2D8B;
+  --group-F: #E53935;
+  --group-G: #E55B13;
+  --group-H: #22D3EE;
+  --group-I: #4ADE80;
+  --group-J: #FF6B00;
+  --group-K: #F59E0B;
+  --group-L: #EC4899;
+
+  /* Fontes — injetadas por next/font */
+  --font-body: var(--font-inter);
+  --font-display: var(--font-geist);
+  --font-score: var(--font-geist);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+html, body {
+  background-color: var(--copa-bg);
+  color: var(--copa-text);
+  font-family: var(--font-body);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--copa-bg); }
+::-webkit-scrollbar-thumb { background: var(--copa-border); border-radius: 2px; }
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--copa-surface);
+  border: 1px solid var(--copa-border);
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+/* ── Botões ──────────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--copa-orange);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  width: 100%;
+}
+.btn-primary:hover { opacity: 0.88; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-secondary {
+  background: var(--copa-surface2);
+  color: var(--copa-text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: 1px solid var(--copa-border);
+  border-radius: 4px;
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.btn-secondary:hover { border-color: var(--copa-orange); }
+
+.btn-danger {
+  background: var(--copa-error);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 4px;
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-danger:hover { opacity: 0.85; }
+
+/* ── Badges ──────────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-scheduled { background: var(--copa-surface2); color: var(--copa-muted); }
+.badge-live      { background: #14532d; color: #4ade80; }
+.badge-finished  { background: #1a1000; color: var(--copa-orange); }
+.badge-brazil    { background: var(--copa-orange); color: #fff; }
+
+/* ── Input ───────────────────────────────────────────────────────────────── */
+.input {
+  background: var(--copa-surface2);
+  border: 1px solid var(--copa-border);
+  border-radius: 4px;
+  color: var(--copa-text);
+  padding: 0.75rem 1rem;
+  width: 100%;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: var(--copa-orange); }
+.input::placeholder { color: var(--copa-muted); }
+select.input option { background: var(--copa-surface2); color: var(--copa-text); }
+
+/* ── Score stepper ───────────────────────────────────────────────────────── */
+.score-stepper {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface-container-high);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 2px;
+  gap: 0.25rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+.score-stepper button {
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.15s, background-color 0.15s;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+.score-stepper button:hover:not(:disabled) {
+  background: rgba(154, 217, 17, 0.1);
+}
+.score-stepper button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+.score-stepper .score-value {
+  min-width: 1.75rem;
+  text-align: center;
+  font-family: var(--font-score);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-on-surface);
+  user-select: none;
+}
+
+/* ── Tipografia de destaque ──────────────────────────────────────────────── */
+.display-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.section-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--copa-muted);
+}
+.accent-text { color: var(--copa-orange); }
+/* manter compatibilidade com código existente que usa gold-text */
+.gold-text { color: var(--copa-orange); }
+
+/* ── Navegação inferior ──────────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #000;
+  border-top: 2px solid var(--copa-orange);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem 0;
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  z-index: 50;
+}
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--copa-muted);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 1rem;
+  border-radius: 3px;
+  transition: color 0.15s;
+  min-width: 4rem;
+}
+.bottom-nav a.active,
+.bottom-nav a:hover { color: var(--copa-orange); }
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.page-content {
+  padding: 1rem;
+  padding-bottom: 5rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ── Mensagens ───────────────────────────────────────────────────────────── */
+.error-msg {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #fca5a5;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+.success-msg {
+  background: rgba(34,197,94,0.1);
+  border: 1px solid rgba(34,197,94,0.3);
+  color: #4ade80;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+}
+
+.divider { border: none; border-top: 1px solid var(--copa-border); margin: 1rem 0; }
+
+/* ── Leaderboard ─────────────────────────────────────────────────────────── */
+.leaderboard-table { width: 100%; border-collapse: collapse; }
+.leaderboard-table th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--copa-muted);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--copa-border);
+}
+.leaderboard-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--copa-border);
+  font-size: 0.9rem;
+}
+.leaderboard-table tr:last-child td { border-bottom: none; }
+.leaderboard-table .rank-1 td:first-child { color: var(--copa-orange); font-weight: 700; }
+.leaderboard-table .rank-2 td:first-child { color: #c0c0c0; font-weight: 700; }
+.leaderboard-table .rank-3 td:first-child { color: #cd7f32; font-weight: 700; }
+
+/* ── Linha decorativa laranja no topo de secções de grupo ────────────────── */
+.group-header {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 3px;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+  color: #000;
+}
+.group-A { background: var(--group-A); }
+.group-B { background: var(--group-B); color: #fff; }
+.group-C { background: var(--group-C); color: #fff; }
+.group-D { background: var(--group-D); }
+.group-E { background: var(--group-E); color: #fff; }
+.group-F { background: var(--group-F); color: #fff; }
+.group-G { background: var(--group-G); color: #fff; }
+.group-H { background: var(--group-H); }
+.group-I { background: var(--group-I); }
+.group-J { background: var(--group-J); color: #fff; }
+.group-K { background: var(--group-K); }
+.group-L { background: var(--group-L); color: #fff; }
