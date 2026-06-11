@@ -15,6 +15,8 @@ export interface Profile {
   avatar_url?: string | null
   bio?: string | null
   favorite_team_code?: string | null
+  favorite_team_2?: string | null
+  favorite_team_3?: string | null
 }
 
 export interface UserBadge {
@@ -99,6 +101,92 @@ export interface LeaderboardRow extends LeaderboardEntry {
   rank: number
   prize?: number
 }
+
+export interface CopaTeam {
+  code: string  // ISO 3166-1 alpha-2 para flagcdn.com
+  name: string  // nome em português
+}
+
+export const COPA_2026_TEAMS: CopaTeam[] = [
+  { code: 'za', name: 'África do Sul' },
+  { code: 'al', name: 'Albânia' },
+  { code: 'de', name: 'Alemanha' },
+  { code: 'sa', name: 'Arábia Saudita' },
+  { code: 'dz', name: 'Argélia' },
+  { code: 'ar', name: 'Argentina' },
+  { code: 'au', name: 'Austrália' },
+  { code: 'at', name: 'Áustria' },
+  { code: 'be', name: 'Bélgica' },
+  { code: 'bo', name: 'Bolívia' },
+  { code: 'ba', name: 'Bósnia-Herzegovina' },
+  { code: 'br', name: 'Brasil' },
+  { code: 'cv', name: 'Cabo Verde' },
+  { code: 'cm', name: 'Camarões' },
+  { code: 'ca', name: 'Canadá' },
+  { code: 'qa', name: 'Catar' },
+  { code: 'cl', name: 'Chile' },
+  { code: 'cn', name: 'China' },
+  { code: 'co', name: 'Colômbia' },
+  { code: 'cd', name: 'Congo RD' },
+  { code: 'kr', name: 'Coreia do Sul' },
+  { code: 'ci', name: 'Costa do Marfim' },
+  { code: 'cr', name: 'Costa Rica' },
+  { code: 'hr', name: 'Croácia' },
+  { code: 'cw', name: 'Curaçao' },
+  { code: 'dk', name: 'Dinamarca' },
+  { code: 'ec', name: 'Equador' },
+  { code: 'sk', name: 'Eslováquia' },
+  { code: 'si', name: 'Eslovénia' },
+  { code: 'gb-sct', name: 'Escócia' },
+  { code: 'es', name: 'Espanha' },
+  { code: 'us', name: 'Estados Unidos' },
+  { code: 'fi', name: 'Finlândia' },
+  { code: 'fr', name: 'França' },
+  { code: 'gh', name: 'Gana' },
+  { code: 'ge', name: 'Geórgia' },
+  { code: 'gr', name: 'Grécia' },
+  { code: 'gt', name: 'Guatemala' },
+  { code: 'ht', name: 'Haiti' },
+  { code: 'hn', name: 'Honduras' },
+  { code: 'hu', name: 'Hungria' },
+  { code: 'in', name: 'Índia' },
+  { code: 'gb-eng', name: 'Inglaterra' },
+  { code: 'ir', name: 'Irã' },
+  { code: 'iq', name: 'Iraque' },
+  { code: 'ie', name: 'Irlanda' },
+  { code: 'gb-nir', name: 'Irlanda do Norte' },
+  { code: 'is', name: 'Islândia' },
+  { code: 'jm', name: 'Jamaica' },
+  { code: 'jp', name: 'Japão' },
+  { code: 'jo', name: 'Jordânia' },
+  { code: 'ml', name: 'Mali' },
+  { code: 'ma', name: 'Marrocos' },
+  { code: 'mx', name: 'México' },
+  { code: 'ng', name: 'Nigéria' },
+  { code: 'no', name: 'Noruega' },
+  { code: 'nz', name: 'Nova Zelândia' },
+  { code: 'gb-wls', name: 'País de Gales' },
+  { code: 'nl', name: 'Países Baixos' },
+  { code: 'pa', name: 'Panamá' },
+  { code: 'py', name: 'Paraguai' },
+  { code: 'pe', name: 'Peru' },
+  { code: 'pl', name: 'Polónia' },
+  { code: 'pt', name: 'Portugal' },
+  { code: 'cz', name: 'República Checa' },
+  { code: 'ro', name: 'Roménia' },
+  { code: 'sn', name: 'Senegal' },
+  { code: 'rs', name: 'Sérvia' },
+  { code: 'se', name: 'Suécia' },
+  { code: 'ch', name: 'Suíça' },
+  { code: 'th', name: 'Tailândia' },
+  { code: 'tt', name: 'Trinidad e Tobago' },
+  { code: 'tn', name: 'Tunísia' },
+  { code: 'tr', name: 'Turquia' },
+  { code: 'ua', name: 'Ucrânia' },
+  { code: 'uy', name: 'Uruguai' },
+  { code: 'uz', name: 'Uzbequistão' },
+  { code: 've', name: 'Venezuela' },
+]
 
 export const ROUND_LABELS: Record<string, string> = {
   GROUP_1: 'Rodada 1',
